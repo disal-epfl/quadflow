@@ -7,6 +7,8 @@ trained on OpenFOAM simulations of four quadcopters (34.5 g to 1.68 kg) and vali
 > *From Hover to Forward Flight: A Lightweight Model of the Mean Airflow Around a Quadcopter in Motion*,
 > IEEE Robotics and Automation Letters (RA-L), 2026.
 
+[![Watch the video](https://img.youtube.com/vi/j28x8qU-Qig/maxresdefault.jpg)](https://www.youtube.com/watch?v=j28x8qU-Qig)
+
 ## Contents
 
 - [Repository layout](#repository-layout)
