@@ -1,0 +1,47 @@
+# Table II per drone, and Tables II and III per region (near field, far field, above) (not in the paper)
+# (scripts/ral_2026/supplementary/region_tables.py).
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_cfbl, model_sl, model_sd, model_cfbl_loo, model_sl_loo, model_sd_loo, model_complete,
+             model_cartesian, model_hover, model_hover_bending, model_hover_bending_freestream, model_crossflow]
+  testing: [group_cfbl, group_sl, group_sd, group_cfbl_loo, group_sl_loo, group_sd_loo, group_complete,
+            group_cartesian, group_hover, group_hover_bending, group_hover_bending_freestream, group_crossflow,
+            group_piv, group_piv_cartesian, group_piv_hover, group_piv_hover_bending,
+            group_piv_hover_bending_freestream, group_piv_crossflow]
+
+latex_tables:
+  table2_openfoam_drones:
+    average_crossflows: true
+    groups: [group_complete, group_complete, group_complete, group_complete]
+    drones: [CrazyflieBrushless, Starling, Helipal, average]
+    label_columns:
+      Quadcopters: [Crazyflie BL, Starling, Helipal, Average]
+    columns: [rmse, rmse_mag, cos_sim]
+    subcolumns: [all, near, far, above]
+    column_names: ["RMSE [m/s]", "MAG [m/s]", "COS [-1, 1]"]
+    number_of_decimals: 3
+    save_path: data/results/ral_2026/supplementary
+  table2_openfoam_regions:
+    average_crossflows: true
+    groups: [[group_cfbl, group_sl, group_sd], [group_cfbl_loo, group_sl_loo, group_sd_loo], group_complete, group_cartesian, group_hover, group_hover_bending, group_hover_bending_freestream, group_crossflow]
+    drones: [[CrazyflieBrushless, Starling, Helipal], [CrazyflieBrushless, Starling, Helipal], average, average, average, average, average, average]
+    label_columns:
+      Models: ["Proposed (individual)", "Proposed (LOO)", "Proposed", "Proposed (Cartesian)", "Hover", 'Hover (bent)', 'Hover (bent) + $U_{\infty}$', '$U_{\infty}$']
+    columns: [rmse, rmse_mag, cos_sim]
+    subcolumns: [all, near, far, above]
+    column_names: ["RMSE [m/s]", "MAG [m/s]", "COS [-1, 1]"]
+    number_of_decimals: 3
+    save_path: data/results/ral_2026/supplementary
+  table3_piv_regions:
+    average_crossflows: true
+    groups: [group_piv, group_piv, group_piv_cartesian, group_piv_hover, group_piv_hover_bending, group_piv_hover_bending_freestream, group_piv_crossflow]
+    drones: [Crazyflie, CrazyfliePIV, CrazyfliePIV, CrazyfliePIV, CrazyfliePIV, CrazyfliePIV, CrazyfliePIV]
+    label_columns:
+      Models: ["Proposed", "Proposed", "Cartesian", 'Hover', 'Hover (bent)', 'Hover (bent) + $U_{\infty}$', '$U_{\infty}$']
+      Reference: ["OpenFOAM", "PIV", "PIV", "PIV", "PIV", "PIV", "PIV"]
+    columns: [rmse, rmse_mag, cos_sim]
+    subcolumns: [all, near, far, above]
+    column_names: ["RMSE [m/s]", "MAG [m/s]", "COS [-1, 1]"]
+    number_of_decimals: 3
+    save_path: data/results/ral_2026/supplementary

@@ -1,0 +1,65 @@
+# Measurements of the Crazyflie Brushless (CF-BL) for the drone characterization
+# (data_generation/drone_characterization).
+# Paths are relative to the repository root. Load with utilities/load_constants.py: load_constants("CrazyflieBrushless").
+
+# Pitch angle over wind speed, wind tunnel (FitTilt)
+tilt:
+  dir: data/drone_characterization/Crazyflie_Brushless/Tilt_vs_Wind
+  files:
+    - wind000_1_acc.csv
+    # - wind000_2_acc.csv
+    - wind100_1_acc.csv
+    # - wind100_2_acc.csv
+    - wind150_1_acc.csv
+    # - wind150_2_acc.csv  # missing data
+    - wind200_1_acc.csv
+    # - wind200_2_acc.csv
+    - wind250_1_acc.csv
+    # - wind250_2_acc.csv
+    - wind300_1_acc.csv
+    # - wind300_2_acc.csv
+    - wind350_1_acc.csv
+    # - wind350_2_acc.csv
+    - wind400_1_acc.csv
+    # - wind400_2_acc.csv  # missing data
+    - wind450_1_acc.csv
+    # - wind450_2_acc.csv
+    - wind500_1_acc.csv
+    # - wind500_2_acc.csv
+    - wind550_1_acc.csv
+    # - wind550_2_acc.csv
+    - wind600_1_acc.csv
+    # - wind600_2_acc.csv
+    # - wind750_1_acc.csv
+    # - wind900_1_acc.csv
+
+# Motor PWM over wind speed, wind tunnel (FitPWM)
+pwm:
+  dir: data/drone_characterization/Crazyflie_Brushless/PWM_vs_Wind
+  files:
+    - wind000_1_motors.csv
+    # - wind000_2_motors.csv
+    - wind100_1_motors.csv
+    # - wind100_2_motors.csv
+    - wind150_1_motors.csv
+    # - wind150_2_motors.csv  # missing data
+    - wind200_1_motors.csv
+    # - wind200_2_motors.csv
+    - wind250_1_motors.csv
+    # - wind250_2_motors.csv
+    - wind300_1_motors.csv
+    # - wind300_2_motors.csv
+    - wind350_1_motors.csv
+    # - wind350_2_motors.csv
+    - wind400_1_motors.csv
+    # - wind400_2_motors.csv  # missing data
+    - wind450_1_motors.csv
+    # - wind450_2_motors.csv
+    - wind500_1_motors.csv
+    # - wind500_2_motors.csv
+    - wind550_1_motors.csv
+    # - wind550_2_motors.csv
+    - wind600_1_motors.csv
+    # - wind600_2_motors.csv
+    # - wind750_1_motors.csv
+    # - wind900_1_motors.csv

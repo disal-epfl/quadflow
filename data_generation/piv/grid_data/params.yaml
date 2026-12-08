@@ -1,0 +1,16 @@
+CrazyfliePIV:
+  data:
+    case_dir: /data2/naschmid2/PIV/OperatingWake
+    case_names:
+      - Crosswind_050
+      - Crosswind_100
+      - Crosswind_150
+      - Crosswind_200
+      - Crosswind_250
+    save_dir: data/velocity_fields/CrazyfliePIV
+  gridding:
+    x_min_max: [-1.0, 0.34]
+    y_min_max: [-0.34, 0.34]
+    z_min_max: [-1.0, 0.34]
+    resolution: 0.01
+    dist_threshold: 0.0070711

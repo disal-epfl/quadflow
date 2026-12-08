@@ -1,0 +1,20 @@
+# Measurements of the Starling (SL) for the drone characterization (data_generation/drone_characterization).
+# Paths are relative to the repository root. Load with utilities/load_constants.py: load_constants("Starling").
+
+# Pitch angle over wind speed, wind tunnel (FitTilt)
+tilt:
+  dir: data/drone_characterization/Starling/Tilt_vs_Wind
+  files:
+    - wind000_1_acc.csv
+    - wind100_1_acc.csv
+    - wind150_1_acc.csv
+    - wind200_1_acc.csv
+    - wind250_1_acc.csv
+    - wind300_1_acc.csv
+    - wind350_1_acc.csv
+    - wind400_1_acc.csv
+    - wind450_1_acc.csv
+    - wind500_1_acc.csv
+    - wind550_1_acc.csv
+    - wind600_1_acc.csv
+    # - wind900_1_acc.csv

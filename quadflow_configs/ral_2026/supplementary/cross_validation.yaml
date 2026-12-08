@@ -1,0 +1,8 @@
+# Cross-validation of the velocity scales and of the extrapolation of the parameters (not in the paper)
+# (scripts/ral_2026/supplementary/cross_validation.py). Same as Sec. V-D.1, with other subjects.
+base: quadflow_configs/ral_2026/sec5d1_cross_validation.yaml
+
+cross_validation:
+  subjects: [U_scale, extrapolation_sigma]
+  save_path: data/results/ral_2026/supplementary/cross_validation
+  summary_path: data/results/ral_2026/supplementary/cross_validation.txt

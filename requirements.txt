@@ -1,0 +1,51 @@
+# Python packages to run the code of this repository (Python 3.10; versions of the environment the results of the
+# RAL 2026 paper were reproduced with). Install with:
+#     pip install -r requirements.txt
+# See README.md for the full installation, including the Rust extension.
+
+# Numerics and data
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3          # drone characterization (data_generation/drone_characterization)
+PyYAML==6.0.3          # configuration files
+
+# Plotting
+matplotlib==3.10.1
+
+# Imported by scripts/utilities/coordinate_system.py, which scripts/utilities/plotting.py imports (needed by most
+# scripts). CPU-only wheel: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+
+# Reading the raw OpenFOAM simulations (data_generation/openfoam/grid_data); not needed to reproduce the results
+# from the gridded data in data/velocity_fields
+pyvista==0.46.4
+vtk==9.3.0
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Rust
+# ---------------------------------------------------------------------------------------------------------------------
+# The model (quadflow_core/) is written in Rust. Its Python bindings, the module quadflow_py, are not on PyPI: they are
+# compiled with maturin, which this file installs, and a Rust toolchain, which pip cannot install.
+maturin==1.12.6
+
+# Rust toolchain, installed with rustup (https://rustup.rs):
+#     rustc/cargo 1.94.1 (tested; the app needs at least 1.92)
+#     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+#     rustup toolchain install 1.94.1
+#
+# Build and install quadflow_py into the active Python environment, from the repository root:
+#     cd quadflow_core && maturin develop --release && cd ..
+#     python -c "import quadflow_py"
+#
+# Cargo downloads the Rust crates itself, at the versions locked in quadflow_core/Cargo.lock and app/Cargo.lock:
+#     quadflow_core (quadflow_py): pyo3 0.23.5, numpy 0.23.0, ndarray 0.16.1, nalgebra 0.33.3,
+#         nalgebra-sparse 0.10.0, faer 0.24.0, rayon 1.11.0, bytemuck 1.25.0, ordered-float 5.3.0
+#     app (airflow-viewer): eframe 0.35.0, egui 0.35.0, nalgebra 0.33.3, rayon 1.12.0, colorous 1.0.16, serde 1.0.229,
+#         rfd 0.15.4, image 0.25.10, zip 2.6.1
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Other programs, only needed for some outputs
+# ---------------------------------------------------------------------------------------------------------------------
+#     - a LaTeX compiler (tectonic, pdflatex, lualatex or xelatex) for the PDF previews of the tables
+#       (scripts/ral_2026/utilities/latex_table.py); the LaTeX code of the tables (.txt) is written without it
+#     - ffmpeg for the videos (scripts/videos)

@@ -1,0 +1,409 @@
+# Configuration shared by all scripts of scripts/ral_2026 (see README.md, "Reproducing the paper"): the training models and
+# testing groups of the paper, the simulation cases of every drone, the model hyper-parameters, and the evaluation.
+# The configuration of each result builds on this file (`base: quadflow_configs/ral_2026/common.yaml`) and selects the
+# training models and testing groups it needs by name, e.g. `training: [model_complete]`.
+
+data:
+  training:
+    model_cfbl:
+      model_type: quadflow
+      # Saved in model.save_path/ral_2026/individual
+      save_subdir: ral_2026/individual
+      drones: [CrazyflieBrushless]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      centerline_params:
+        a: 0.595
+        b: 0.420
+        c: 1.285
+    model_sl:
+      model_type: quadflow
+      # Saved in model.save_path/ral_2026/individual
+      save_subdir: ral_2026/individual
+      drones: [Starling]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      centerline_params:
+        a: 0.530
+        b: 0.630
+        c: 1.210
+    model_sd:
+      model_type: quadflow
+      # Saved in model.save_path/ral_2026/individual
+      save_subdir: ral_2026/individual
+      drones: [Helipal]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      centerline_params:
+        a: 0.755
+        b: 0.650
+        c: 0.960
+
+    model_cfbl_loo:
+      model_type: quadflow
+      # Saved in model.save_path/ral_2026/leave_one_out
+      save_subdir: ral_2026/leave_one_out
+      drones: [Starling, Helipal]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      centerline_params:
+        a: 0.565
+        b: 0.665
+        c: 1.140
+    model_sl_loo:
+      model_type: quadflow
+      # Saved in model.save_path/ral_2026/leave_one_out
+      save_subdir: ral_2026/leave_one_out
+      drones: [CrazyflieBrushless, Helipal]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      centerline_params:
+        a: 0.465
+        b: 0.620
+        c: 1.315
+    model_sd_loo:
+      model_type: quadflow
+      # Saved in model.save_path/ral_2026/leave_one_out
+      save_subdir: ral_2026/leave_one_out
+      drones: [CrazyflieBrushless, Starling]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      centerline_params:
+        a: 0.515
+        b: 0.550
+        c: 1.295
+
+    model_complete:
+      model_type: quadflow
+      # Saved as model.save_path/velocity_params.npz (default: velocity_params_<training model>.npz), opened by the app
+      save_name: velocity_params.npz
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      centerline_params:
+        a: 0.485
+        b: 0.625
+        c: 1.280
+    model_cartesian:
+      model_type: quadflow
+      # Saved in model.save_path/ral_2026/ablation
+      save_subdir: ral_2026/ablation
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75]
+      # Straight vertical centerline: the coordinate transform reduces to the identity (Cartesian model)
+      centerline_params:
+        a: 1.0e+12
+        b: 1.0
+        c: 0.0
+    model_hover:
+      model_type: hover_model
+      # Bend the jet along the centerline (requires centerline_params, see docs/hover_model.md Sec. 5).
+      # If false, the jet is vertical and centerline_params can be omitted.
+      bent: false
+      # Superpose the freestream on the hover velocity.
+      add_freestream: false
+    model_hover_bending:
+      model_type: hover_model
+      # Bend the jet along the centerline (requires centerline_params, see docs/hover_model.md Sec. 5).
+      # If false, the jet is vertical and centerline_params can be omitted.
+      bent: true
+      # Superpose the freestream on the hover velocity.
+      add_freestream: false
+      # Centerline of group_all, the model evaluated on the same drones (group_simu).
+      centerline_params:
+        a: 0.485
+        b: 0.625
+        c: 1.280
+    model_hover_bending_freestream:
+      model_type: hover_model
+      # Bend the jet along the centerline (requires centerline_params, see docs/hover_model.md Sec. 5).
+      # If false, the jet is vertical and centerline_params can be omitted.
+      bent: true
+      # Superpose the freestream on the hover velocity.
+      add_freestream: true
+      # Centerline of group_all, the model evaluated on the same drones (group_simu).
+      centerline_params:
+        a: 0.485
+        b: 0.625
+        c: 1.280
+    model_crossflow:
+      model_type: crossflow
+      
+  testing:
+    group_cfbl:
+      drones: [CrazyflieBrushless]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_cfbl
+      # Components considered when calculating the evaluation metrics. 0: U, 1: V, 2: W
+      evaluation_components: [0, 1, 2]
+    group_sl:
+      drones: [Starling]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_sl
+      evaluation_components: [0, 1, 2]
+    group_sd:
+      drones: [Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_sd
+      evaluation_components: [0, 1, 2]
+
+    group_cfbl_loo:
+      drones: [CrazyflieBrushless]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_cfbl_loo
+      evaluation_components: [0, 1, 2]
+    group_sl_loo:
+      drones: [Starling]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_sl_loo
+      evaluation_components: [0, 1, 2]
+    group_sd_loo:
+      drones: [Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_sd_loo
+      evaluation_components: [0, 1, 2]
+
+    group_complete:
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_complete
+      evaluation_components: [0, 1, 2]
+    group_cartesian:
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_cartesian
+      evaluation_components: [0, 1, 2]
+    group_hover:
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_hover
+      evaluation_components: [0, 1, 2]
+    group_hover_bending:
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_hover_bending
+      evaluation_components: [0, 1, 2]
+    group_hover_bending_freestream:
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_hover_bending_freestream
+      evaluation_components: [0, 1, 2]
+    group_crossflow:
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      training_model: model_crossflow
+      evaluation_components: [0, 1, 2]
+
+    group_piv:
+      drones: [Crazyflie, CrazyfliePIV]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      training_model: model_complete
+      evaluation_components: [0, 2]
+    group_piv_cartesian:
+      drones: [CrazyfliePIV]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      training_model: model_cartesian
+      evaluation_components: [0, 2]
+    group_piv_hover:
+      drones: [CrazyfliePIV]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      training_model: model_hover
+      evaluation_components: [0, 2]
+    group_piv_hover_bending:
+      drones: [CrazyfliePIV]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      training_model: model_hover_bending
+      evaluation_components: [0, 2]
+    group_piv_hover_bending_freestream:
+      drones: [CrazyfliePIV]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      training_model: model_hover_bending_freestream
+      evaluation_components: [0, 2]    
+    group_piv_crossflow:
+      drones: [CrazyfliePIV]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      training_model: model_crossflow
+      evaluation_components: [0, 2]
+
+  Crazyflie:
+    case_dir: data/velocity_fields/Crazyflie
+    case_names:
+      - Hovering_000
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+  CrazyfliePIV:
+    case_dir: data/velocity_fields/CrazyfliePIV
+    case_names:
+      - Crosswind_050
+      - Crosswind_100
+      - Crosswind_150
+      - Crosswind_200
+      - Crosswind_250
+  CrazyflieBrushless:
+    case_dir: data/velocity_fields/CrazyflieBrushless
+    case_names:
+      - Hovering_000
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+    
+  Starling:
+    case_dir: data/velocity_fields/Starling
+    case_names:
+      - Hovering_000
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+  Helipal:
+    case_dir: data/velocity_fields/Helipal
+    case_names:
+      - Hovering_000
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+
+
+model:
+  load_model: true
+  save_model: true
+  # Directory of the saved models: <save_path>/[<save_subdir>/]velocity_params_<training model>.npz, with the optional
+  # save_subdir of the training model (data.training), e.g. ral_2026/individual, and its optional save_name replacing
+  # the file name. The proposed model (model_complete) is saved as <save_path>/velocity_params.npz, which the app (app/)
+  # opens.
+  save_path: data/models
+  centerline_configs:
+    # Number of samples to use for centerline generation and arclength computation.
+    num_samples: 512
+    # Minimum vertical coordinate for arclength computation.
+    min_zc: -15
+    # If x < 0, there may exist two local minima. The first local minimum is found via gradient descent starting at the initial 
+    # guess. Then, the local maximum between the two local minima is searched within a maximum search span defined by 
+    # `local_search_region` (from the initial guess and the first local minimum outwards in both directions). If a local maximum is 
+    # found, the second local minimum is searched starting from the local maximum.
+    local_search_region: 36
+    # Size of each step in the search for the local minima/maxima when doing gradient descents/ascents. 
+    # The step size must be a power of step devider!
+    local_search_step_size: 4
+    # Factor by which to reduce the step size in each iteration of the coarse-to-fine search for the local minima/maxima.
+    local_search_step_devider: 4
+  # min and max values indicate the center of the cells at the edges of the grid
+  # Hence, the cell size is delta = (max - min) / (num - 1) and num = (max - min) / delta + 1
+  grid_configs:
+    s_num: 101 #51
+    s_min: -16.5
+    s_max: 3.5
+    r_num: 151 #76
+    r_min: -15
+    r_max: 15 
+    t_num: 51 #26
+    t_min: -5 
+    t_max: 5
+  scale_configs:
+    # Scaling of the spatial dimensions. Options: 'motor2motor_distance' or 'rotor_diameter'.
+    length_scale: 'motor2motor_distance'
+    # Scaling of the velocity in x-direction. Options: 'U0' or 'Uinf'.
+    U_scale: 'U0'
+    # Scaling of the velocity in y-direction. Options: 'U0' or 'Uinf'.
+    V_scale: 'U0'
+    # Scaling of the velocity in z-direction. Options: 'U0' or 'Uinf'.
+    W_scale: 'U0'
+  velocity_configs:
+    # Number of threads to use for parallel optimization of the velocity model prediction
+    num_threads: 8
+    # Polynomial order for the velocity model
+    poly_order: 1
+  optimize_configs:
+    # Number of threads to use for parallel optimization of the velocity model parameters across the grid points.
+    num_threads: 1
+    # Minimum number of distinct drone types required to perform linear regression for each cell.
+    # Otherwise, the parameters are set to NaN.
+    # Set to None to use the number of drones in each training group.
+    min_num_drones: None
+    # Minimum number of unique crossflow speeds required per drone type to perform linear regression for each cell.
+    # Otherwise, the parameters are set to NaN.
+    # Set to None to use the number of crossflows in each training group.
+    min_num_crossflows: None
+    # Minimum number of samples required per crossflow speed and drone type to perform linear regression for each cell.
+    # Otherwise, the parameters are set to NaN.
+    min_samples_per_crossflow: 1
+    # Length scale (in srt units) controlling the Gaussian decay of the extrapolated parameters.
+    # Set to None to disable extrapolation.
+    extrapolation_sigma: 2.5 #None #2.5
+
+
+wake_trajectory_fitting:
+  # Centerline fitting (scripts/ral_2026/sec5a_fit_centerline.py, and every fold of the cross-validation of Sec. V-D.1,
+  # scripts/ral_2026/sec5d1_cross_validation.py). The output paths of sec5a_fit_centerline.py are set in
+  # sec5a_fit_centerline.yaml.
+  # Method to extract the wake trajectory from the CFD data. Options are:
+  # - velocity: Use the maximum velocity to extract the wake trajectory.
+  # - cvp: Use the centers of the counter-rotating vortex pair (CVP) to extract the wake trajectory.
+  method: velocity
+  # Training groups (data.training) for which the centerline parameters are optimized, each separately.
+  training_models: [model_cfbl, model_sl, model_sd, model_cfbl_loo, model_sl_loo, model_sd_loo, model_complete]
+  # Search range [min, max) and step of a, b, c. Each value is either a scalar (used for every group)
+  # or a list with one value per group in training_models.
+  # Each range is centered on the optimum of the group, found with the wide coarse-to-fine search of the
+  # cross-validation (sec5d1_cross_validation.yaml, length_scale.centerline_search), and searches one step to the left
+  # and right of it: min = optimum - step, max = optimum + 1.5 * step (max is exclusive; the extra half step keeps
+  # optimum + step in the range despite floating-point rounding, and optimum + 2 * step out of it).
+  centerline_bounds:
+    a_min: [0.5900, 0.5250, 0.7500, 0.5600, 0.4600, 0.5100, 0.4800]
+    a_max: [0.6025, 0.5375, 0.7625, 0.5725, 0.4725, 0.5225, 0.4925]
+    a_step: 0.005
+    b_min: [0.4150, 0.6250, 0.6450, 0.6600, 0.6150, 0.5450, 0.6200]
+    b_max: [0.4275, 0.6375, 0.6575, 0.6725, 0.6275, 0.5575, 0.6325]
+    b_step: 0.005
+    c_min: [1.2800, 1.2050, 0.9550, 1.1350, 1.3100, 1.2900, 1.2750]
+    c_max: [1.2925, 1.2175, 0.9675, 1.1475, 1.3225, 1.3025, 1.2875]
+    c_step: 0.005
+  extract_bounds:
+    min_xc: -10
+    min_zc: -10
+
+
+evaluation:
+  # Every metric is evaluated in every region.
+  metrics: [rmse, rmse_mag, cos_sim]
+  # all: every point, near/far: below the drone within/beyond near_far_field_threshold
+  # (near also includes points above the drone within near_above_field_threshold),
+  # above: above the drone beyond near_above_field_threshold.
+  regions: [all, near, far, above]
+  near_far_field_threshold: 2.5
+  near_above_field_threshold: 1.0
+  # Minimum fraction [0, 1] of the points with valid ground truth in a region that must have a valid (non-NaN)
+  # prediction. Otherwise, the metrics of that region (and wind speed) are set to NaN.
+  min_percentage_valid_velocities: 0.5
+
+
+

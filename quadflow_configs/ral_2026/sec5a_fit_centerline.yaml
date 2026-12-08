@@ -1,0 +1,20 @@
+# Sec. III-B and V-A: centerline parameters a, b, c (alpha, beta, gamma in Eq. (4)) of every training model
+# (scripts/ral_2026/sec5a_fit_centerline.py). The other scripts use the parameters configured in common.yaml
+# (data.training.<model>.centerline_params), which are the values of the paper.
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_cfbl, model_sl, model_sd, model_cfbl_loo, model_sl_loo, model_sd_loo, model_complete]
+  testing: []
+
+wake_trajectory_fitting:
+  # Method, training models and search bounds: common.yaml (wake_trajectory_fitting)
+  # Fitted parameters of every training model, next to the configured ones (centerline_params of common.yaml)
+  save_path: data/results/ral_2026/sec5a_centerline_params.yaml
+  # Velocity fields plotted for each drone together with the fitted centerline of each training group.
+  plotting:
+    quantities: [mag]
+    slice_normal: y
+    slice_value: 0.0
+    # Directory of the figures, one per drone
+    save_path: data/results/ral_2026/supplementary/sec5a_centerline_params

@@ -1,0 +1,46 @@
+
+drones:
+    Crazyflie:
+        num_rotors:             4
+        rotor_diameter:         0.046
+        motor2motor_distance:   0.092
+        mass:                   0.0345
+
+    Crazyflie_no_tilt:
+        num_rotors:             4
+        rotor_diameter:         0.046
+        motor2motor_distance:   0.092
+        mass:                   0.0345
+
+    Crazyflie_const_thrust:
+        num_rotors:             4
+        rotor_diameter:         0.046
+        motor2motor_distance:   0.092
+        mass:                   0.0345
+
+    CrazyfliePIV:
+        num_rotors:             4
+        rotor_diameter:         0.046
+        motor2motor_distance:   0.092
+        mass:                   0.0345
+
+    CrazyflieBrushless:
+        num_rotors:             4
+        rotor_diameter:         0.055
+        motor2motor_distance:   0.1005
+        mass:                   0.0404
+
+    Starling:
+        num_rotors:             4
+        rotor_diameter:         0.127
+        motor2motor_distance:   0.22
+        mass:                   0.293
+    Helipal:
+        num_rotors:             4
+        rotor_diameter:         0.169
+        motor2motor_distance:   0.421
+        mass:                   1.682
+
+physics:
+    air_density: 1.2041 # kg/m^3 at 20°C and 1atm
+    "gravity": 9.81 # m/s^2

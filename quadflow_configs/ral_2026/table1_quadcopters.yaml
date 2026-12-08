@@ -1,0 +1,22 @@
+# Table I: quadcopters, their length scale D and initial rotor-induced velocity Ui (scripts/ral_2026/table1_quadcopters.py).
+# The masses and lengths are those of quadflow_configs/constants.yaml.
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: []
+  testing: []
+
+quadcopters_table:
+  # Drones of quadflow_configs/constants.yaml, their names, links of the names (null: no link) and manufacturers
+  drones: [Crazyflie, CrazyflieBrushless, Starling, Helipal]
+  names: ["Crazyflie V2.1", "Crazyflie BL", "Starling 2", "Storm Drone"]
+  urls: ["https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+         "https://www.bitcraze.io/products/crazyflie-2-1-brushless/",
+         "https://www.modalai.com/pages/starlings",
+         null]
+  manufacturers: ["Bitcraze, Sweden", "Bitcraze, Sweden", "ModalAI, USA", "HeliPal, China"]
+  name: table1_quadcopters
+  label: tab:quadcopters
+  caption: >-
+    Quadcopters used: \cref{eq:method_scale_position,eq:method_induced_velocity} define $D$ and $U_i$.
+  save_path: data/results/ral_2026

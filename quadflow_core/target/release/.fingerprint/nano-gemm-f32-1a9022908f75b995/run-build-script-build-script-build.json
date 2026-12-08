@@ -1,0 +1,1 @@
+{"rustc":1100337564441796057,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[10936161833727130514,"build_script_build",false,9227783185055152051]],"local":[{"RerunIfChanged":{"output":"release/build/nano-gemm-f32-1a9022908f75b995/output","paths":["build.rs"]}}],"rustflags":[],"config":0,"compile_kind":0}

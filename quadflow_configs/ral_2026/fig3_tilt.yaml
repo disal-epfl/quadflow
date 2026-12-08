@@ -1,0 +1,20 @@
+# Fig. 3: pitch angle of every quadcopter in the wind tunnel over the freestream speed, with the linear fits
+# (scripts/ral_2026/fig3_tilt.py). The measurements are in data/drone_characterization/<drone>/Tilt_vs_Wind (see
+# data_generation/drone_characterization); the drones face the wind in the X-configuration.
+
+tilt_figure:
+  # Drones (constants in data_generation/drone_characterization/constants/<drone>.yaml) and their names in the legend
+  drones: [Crazyflie, CrazyflieBrushless, Starling, Helipal]
+  names: [CF, CF-BL, SL, SD]
+  # Number of drones in the upper left legend, the others are in the lower right legend
+  legend_upper_left: 2
+  # The log gives the fitted pitch angles and the OpenFOAM inputs at these freestream speeds [m/s]
+  freestream_speeds: [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+  # Title (null: none) and axis labels
+  title: null
+  x_label: "Wind [m/s]"
+  y_label: "Pitch [deg]"
+  # [width, height] in inches
+  figsize: [6.0, 3.2]
+  dpi: 600
+  save_path: data/results/ral_2026/fig3_tilt.png

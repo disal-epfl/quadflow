@@ -1,0 +1,37 @@
+# Table IV: run time and peak memory to predict 10^5 random points (scripts/ral_2026/table4_runtime_memory.py).
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_complete, model_hover]
+  testing: []
+
+time_measurements:
+  # Training models (data.training) whose prediction is measured (trained if they are not saved yet)
+  models: [model_complete, model_hover]
+  names: ["Proposed", "Hover"]
+  # Region from which the random points of each model are drawn uniformly. "all": the entire domain, "far": the far
+  # field below the drone (z < 0 and distance > evaluation.near_far_field_threshold), where the hover model is valid
+  sampling_regions: [all, far]
+  # Velocity fields (OpenFOAM grids) predicted for every model
+  drones: [Crazyflie, CrazyflieBrushless, Starling, Helipal]
+  crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+  num_threads: [1, 8]
+  # 1: one point per Rust call (sequential), "all": all num_points points per Rust call (batched)
+  batch_sizes: [1, "all"]
+  # Include the first crossflow of every drone (cold start of the centerline search) in the statistics
+  include_warmup_step: false
+  # Number of random points of a velocity field (drone and crossflow) predicted in each repetition. The time and
+  # peak memory in the table are those to predict these points.
+  num_points: 100000
+  # Number of repetitions per drone and crossflow, each with new random points (the same points for every crossflow)
+  num_repetitions: 1
+  # Seed of the random points
+  seed: 0
+  table:
+    name: table4_runtime_memory
+    label: tab:results_time_memory
+    caption: >-
+      Median run time and peak memory for estimating $10^5$ points drawn uniformly at random (proposed: full 3D
+      domain, hover: far-field). Model sizes are given in parentheses.
+    save_path: data/results/ral_2026
+    number_of_significant_digits: 3

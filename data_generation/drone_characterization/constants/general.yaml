@@ -1,0 +1,23 @@
+# Constants shared by all drones of the drone characterization (data_generation/drone_characterization).
+# Paths are relative to the repository root. Load with utilities/load_constants.py: load_constants("general").
+
+# Physical constants
+gravity_acceleration: 9.81  # m/s^2
+
+# Wind tunnel calibration: wind speed over the fan setting (FitWind)
+wind:
+  dir: data/drone_characterization/Crazyflie/Wind_vs_Command
+  files:
+    - wind_meas.csv
+
+# Front, center and rear motors for every heading of the drone in the wind tunnel (FitPWM).
+# Keys: heading [deg] (0, 90, 180, 270: X-configuration "cross"; 45, 135, 225, 315: +-configuration "plus").
+motor_positions:
+  0:   {front: [m1, m4], rear: [m2, m3]}
+  45:  {front: [m1], center: [m2, m4], rear: [m3]}
+  90:  {front: [m1, m2], rear: [m3, m4]}
+  135: {front: [m2], center: [m1, m3], rear: [m4]}
+  180: {front: [m2, m3], rear: [m1, m4]}
+  225: {front: [m3], center: [m2, m4], rear: [m1]}
+  270: {front: [m3, m4], rear: [m1, m2]}
+  315: {front: [m4], center: [m1, m3], rear: [m2]}

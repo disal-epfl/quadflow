@@ -1,0 +1,26 @@
+# Fig. 4: metrics as a function of the freestream speed for different regions and quadcopters
+# (scripts/ral_2026/fig4_metrics_vs_freestream.py).
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_cfbl, model_sl, model_sd, model_cfbl_loo, model_sl_loo, model_sd_loo, model_complete]
+  testing: [group_cfbl, group_sl, group_sd, group_cfbl_loo, group_sl_loo, group_sd_loo, group_complete]
+
+plotting:
+  # figsize: [width, height] of the output image in inches (pixels = inches * 600 dpi), or None for the default
+  # [3.5 * len(evaluation.regions), 1.8 * len(metrics)].
+  metrics:
+    fig4_metrics_vs_freestream:
+      groups: [group_complete, group_cfbl_loo, group_cfbl, group_complete, group_sl_loo, group_sl, group_complete, group_sd_loo, group_sd]
+      drones: [CrazyflieBrushless, CrazyflieBrushless, CrazyflieBrushless, Starling, Starling, Starling, Helipal, Helipal, Helipal]
+      names: ["CF-BL", "CF-BL (LOO)", "CF-BL (individual)", "SL", "SL (LOO)", "SL (individual)", "SD", "SD (LOO)", "SD (individual)"]
+      metrics: [rmse, rmse_mag, cos_sim]
+      metric_names: ['RMSE [m/s] $\leftarrow$', 'MAG [m/s] $\leftarrow$', 'COS [-1, 1] $\rightarrow$']
+      # Column titles, one per region in evaluation.regions
+      region_names: ["Entire Region", "Near-Field", "Far-Field", "Above"]
+      # Matplotlib color names (e.g. blue) or hex codes. Hex codes must be quoted, since '#' starts a YAML comment.
+      colors: [tab:blue, tab:blue, tab:blue, tab:orange, tab:orange, tab:orange, tab:green, tab:green, tab:green]
+      line_styles: [solid, dashed, dotted, solid, dashed, dotted, solid, dashed, dotted]
+      hollow: [false, true, true, false, true, true, false, true, true]
+      figsize: [14.0, 7.0]
+      save_path: data/results/ral_2026/fig4_metrics_vs_freestream.png

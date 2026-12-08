@@ -1,0 +1,108 @@
+# Sec. V-D.2: the CF drone simulated with and without the measured pitch, compared with PIV
+# (scripts/ral_2026/sec5d2_pitch_validation.py). Standalone configuration (no base): the evaluation regions are in
+# meters (no length scale).
+data:
+  training: {}  # no training model (no model is trained)
+  testing:
+    group_const_thrust:
+      drones: [CrazyfliePIV, Crazyflie_const_thrust]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      # Components considered when calculating the evaluation metrics. 0: U, 1: V, 2: W
+      evaluation_components: [0, 2]
+    group_no_tilt:
+      drones: [CrazyfliePIV, Crazyflie_no_tilt]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      # Components considered when calculating the evaluation metrics. 0: U, 1: V, 2: W
+      evaluation_components: [0, 2]
+    group_nominal:
+      drones: [CrazyfliePIV, Crazyflie]
+      crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+      # Components considered when calculating the evaluation metrics. 0: U, 1: V, 2: W
+      evaluation_components: [0, 2]
+  Crazyflie:
+    case_dir: data/velocity_fields/Crazyflie
+    case_names:
+      - Crosswind_050
+      - Crosswind_100
+      - Crosswind_150
+      - Crosswind_200
+      - Crosswind_250
+  CrazyfliePIV:
+    case_dir: data/velocity_fields/CrazyfliePIV
+    case_names:
+      - Crosswind_050
+      - Crosswind_100
+      - Crosswind_150
+      - Crosswind_200
+      - Crosswind_250
+    Crazyflie_const_thrust:
+      case_dir: data/velocity_fields/Crazyflie_const_thrust
+      case_names:
+        - Crosswind_const_thrust_050
+        - Crosswind_const_thrust_100
+        - Crosswind_const_thrust_150
+        - Crosswind_const_thrust_200
+        - Crosswind_const_thrust_250
+    Crazyflie_no_tilt:
+      case_dir: data/velocity_fields/Crazyflie_no_tilt
+      case_names:
+        - Crosswind_no_tilt_050
+        - Crosswind_no_tilt_100
+        - Crosswind_no_tilt_150
+        - Crosswind_no_tilt_200
+        - Crosswind_no_tilt_250
+
+model:
+  scale_configs:
+    # Scaling of the spatial dimensions. Options: 'motor2motor_distance' or 'rotor_diameter'.
+    length_scale: 'motor2motor_distance'
+    # Scaling of the velocity in x-direction. Options: 'U0' or 'Uinf'.
+    U_scale: 'U0'
+    # Scaling of the velocity in y-direction. Options: 'U0' or 'Uinf'.
+    V_scale: 'U0'
+    # Scaling of the velocity in z-direction. Options: 'U0' or 'Uinf'.
+    W_scale: 'U0'
+
+evaluation:
+  # Every metric is evaluated in every region (see common.yaml)
+  metrics: [rmse, rmse_mag, cos_sim]
+  regions: [all, near, far, above]
+  near_far_field_threshold: 0.23 # 0.092*2.5
+  near_above_field_threshold: 0.092
+
+plotting:
+  constant_thrust_validation:
+    group: group_const_thrust
+    crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+    drones: [CrazyfliePIV, Crazyflie_const_thrust]
+    splits: [test, test]
+    names: ["Crazyflie (PIV)", "Crazyflie (constant thrust)"]
+    quantities: [mag]
+    slice_normal: y
+    slice_value: 0.0
+    save_path: data/results/ral_2026/supplementary/constant_thrust_validation/constant_thrust_validation.png
+  sec5d2_pitch_validation_no_tilt:
+    group: group_no_tilt
+    crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+    drones: [CrazyfliePIV, Crazyflie_no_tilt]
+    splits: [test, test]
+    names: ["Crazyflie (PIV)", "Crazyflie (no tilt)"]
+    quantities: [mag]
+    slice_normal: y
+    slice_value: 0.0
+    save_path: data/results/ral_2026/sec5d2_pitch_validation_no_tilt.png
+  sec5d2_pitch_validation_nominal:
+    group: group_nominal
+    crossflows: [0.5, 1.0, 1.5, 2.0, 2.5]
+    drones: [CrazyfliePIV, Crazyflie]
+    splits: [test, test]
+    names: ["Crazyflie (PIV)", "Crazyflie (nominal)"]
+    quantities: [mag]
+    slice_normal: y
+    slice_value: 0.0
+    save_path: data/results/ral_2026/sec5d2_pitch_validation_nominal.png
+
+# Metrics of the nominal and unpitched simulation against PIV (Sec. V-D.2)
+summary_path: data/results/ral_2026/sec5d2_pitch_validation.txt
+# Metrics of the simulation with constant thrust against PIV (supplementary)
+const_thrust_summary_path: data/results/ral_2026/supplementary/constant_thrust_validation/constant_thrust_validation.txt

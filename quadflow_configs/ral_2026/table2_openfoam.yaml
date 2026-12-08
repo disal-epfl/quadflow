@@ -1,0 +1,34 @@
+# Table II: comparison with the OpenFOAM test data (scripts/ral_2026/table2_openfoam.py).
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_cfbl, model_sl, model_sd, model_cfbl_loo, model_sl_loo, model_sd_loo, model_complete,
+             model_cartesian, model_hover, model_hover_bending, model_hover_bending_freestream, model_crossflow]
+  testing: [group_cfbl, group_sl, group_sd, group_cfbl_loo, group_sl_loo, group_sd_loo, group_complete,
+            group_cartesian, group_hover, group_hover_bending, group_hover_bending_freestream, group_crossflow]
+
+latex_tables:
+  table2_openfoam:
+    average_crossflows: true
+    groups: [group_complete, [group_cfbl, group_sl, group_sd], [group_cfbl_loo, group_sl_loo, group_sd_loo], group_cartesian, group_crossflow, group_hover, group_hover_bending, group_hover_bending_freestream]
+    drones: [average, [CrazyflieBrushless, Starling, Helipal], [CrazyflieBrushless, Starling, Helipal], average, average, average, average, average]
+    # Header lines are separated by "\n" (double-quoted keys); labels with LaTeX commands are single-quoted
+    label_columns:
+      "Model": ['Proposed', '\quad (individual)', '\quad (LOO)', '\quad (Cartesian)', '$U_{\infty}$', 'Hover', '\quad (bent)', '\quad (bent) + $U_{\infty}$']
+      "Refer-\nence": [OF, OF, OF, OF, OF, OF, OF, OF]
+      "Train\ndata": ['$\mathcal{D}$', '$\{j\}$', '$\mathcal{D} \setminus \{j\}$', '$\mathcal{D}$', '--', '\cite{bauersfeld_robotics_2024}', '\cite{bauersfeld_robotics_2024} ($\mathcal{D}$)', '\cite{bauersfeld_robotics_2024} ($\mathcal{D}$)']
+      "Test\ndata": ['$\mathcal{D}$', '$\{j\}$', '$\{j\}$', '$\mathcal{D}$', '$\mathcal{D}$', '$\mathcal{D}$', '$\mathcal{D}$', '$\mathcal{D}$']
+    columns: [rmse, rmse_mag, cos_sim]
+    subcolumns: [all]
+    column_names: ["RMSE\n[m/s]", "MAG\n[m/s]", "COS\n[-1, 1]"]
+    number_of_decimals: 3
+    row_groups: [4, 1, 3]
+    wide: false
+    label: tab:results_simu
+    caption: >-
+      OpenFOAM (OF) simulation results, averaged successively over the 3D domain (Hover: far-field only), the testing
+      freestream speeds $\mathcal{U}_{\mathrm{test}}$, and the quadcopters
+      $j \in \mathcal{D} = \{\text{CF-BL}, \text{SL}, \text{SD}\}$. Reference: source for comparison. Cartesian:
+      without coordinate change. $U_{\infty}$: uniform freestream field. Hover: model
+      of~\cite{bauersfeld_robotics_2024}, bent: with coordinate change. Best value per metric in bold.
+    save_path: data/results/ral_2026

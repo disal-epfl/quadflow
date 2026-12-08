@@ -1,0 +1,35 @@
+# Table III: comparison of the CF drone with the OpenFOAM simulation and the PIV measurements
+# (scripts/ral_2026/table3_piv.py).
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_complete, model_hover, model_hover_bending, model_hover_bending_freestream, model_crossflow]
+  testing: [group_piv, group_piv_hover, group_piv_hover_bending, group_piv_hover_bending_freestream,
+            group_piv_crossflow]
+
+latex_tables:
+  table3_piv:
+    average_crossflows: true
+    # Crazyflie: OpenFOAM simulation of the CF drone, CrazyfliePIV: PIV measurements of the CF drone
+    groups: [group_piv, group_piv, group_piv_crossflow, group_piv_hover, group_piv_hover_bending, group_piv_hover_bending_freestream]
+    drones: [Crazyflie, CrazyfliePIV, CrazyfliePIV, CrazyfliePIV, CrazyfliePIV, CrazyfliePIV]
+    # Header lines are separated by "\n" (double-quoted keys); labels with LaTeX commands are single-quoted
+    label_columns:
+      "Model": ['Proposed', '', '$U_{\infty}$', 'Hover', '\quad (bent)', '\quad (bent) + $U_{\infty}$']
+      "Refer-\nence": [OF, PIV, PIV, PIV, PIV, PIV]
+      "Train\ndata": ['$\mathcal{D}$', '$\mathcal{D}$', '--', '\cite{bauersfeld_robotics_2024}', '\cite{bauersfeld_robotics_2024} ($\mathcal{D}$)', '\cite{bauersfeld_robotics_2024} ($\mathcal{D}$)']
+      "Test\ndata": [CF, CF, CF, CF, CF, CF]
+    columns: [rmse, rmse_mag, cos_sim]
+    subcolumns: [all]
+    column_names: ["RMSE\n[m/s]", "MAG\n[m/s]", "COS\n[-1, 1]"]
+    number_of_decimals: 3
+    row_groups: [2, 1, 3]
+    wide: false
+    label: tab:results_piv
+    caption: >-
+      PIV results of the \ac{CF} drone, averaged successively over the $y=0$ plane (Hover: far-field only) and the PIV
+      testing freestream speeds $\mathcal{U}_{\mathrm{PIV}}$. Models trained on
+      $\mathcal{D} = \{\text{CF-BL}, \text{SL}, \text{SD}\}$. Reference: source for comparison. $U_{\infty}$: uniform
+      freestream field. Hover: model of \cite{bauersfeld_robotics_2024}, bent: with coordinate change. Best value per
+      metric in bold.
+    save_path: data/results/ral_2026

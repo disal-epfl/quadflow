@@ -1,0 +1,9 @@
+[package]
+name = "quadflow-core"
+version = "0.1.0"
+edition = "2021"
+description = "The pure-Rust core of core (without the Python bindings), compiled from its sources in place"
+publish = false
+
+[dependencies]
+rayon = "1"

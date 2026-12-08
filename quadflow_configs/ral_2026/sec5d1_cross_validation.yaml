@@ -1,0 +1,64 @@
+# Sec. V-D.1: cross-validation of the length scale and of the polynomial order of the regression
+# (scripts/ral_2026/sec5d1_cross_validation.py).
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_complete]
+  testing: []
+
+cross_validation:
+  # Cross-validated hyper-parameters, one after another. Options: poly_order, length_scale, U_scale,
+  # extrapolation_sigma
+  subjects: [length_scale, poly_order]
+  metric: rmse
+  # Training model (data.training) whose drones and crossflows are cross-validated (leave one crossflow out).
+  training_model: model_complete
+  # Held-out crossflows (folds), e.g. [1.25]. None: every training crossflow of training_model.
+  folds: None
+  # Directory of the figures: one per drone and subject value, showing the held-out velocity field of every fold
+  # (OpenFOAM and prediction with the centerline).
+  save_path: data/results/ral_2026/supplementary/sec5d1_cross_validation
+  # Mean errors and sign tests of every subject
+  summary_path: data/results/ral_2026/sec5d1_cross_validation.txt
+  # Subdirectory of model.save_path where the model of every subject value and fold is saved, as
+  # velocity_params_<training_model>_<subject>_<value>_fold_<fold>.npz
+  save_subdir: ral_2026/cross_validation
+  # Per subject:
+  # - refit_centerline: refit the centerline parameters a, b, c in every fold on its training crossflows only
+  #   (no leakage). If false, the centerline_params of training_model are used (not allowed for length_scale).
+  # - centerline_search (only if refit_centerline is true): coarse-to-fine search of a, b, c (in the units of each
+  #   length scale): a coarse brute-force search over [min, max) with coarse_step, then a fine one with fine_step
+  #   over +- one coarse step around the coarse optimum.
+  poly_order:
+    # Polynomial oders to cross-validate.
+    values: [0, 1, 2]
+    statistical_test: sign_test_one_sided
+    refit_centerline: false
+  length_scale:
+    # Length scales to cross-validate.
+    values: ['motor2motor_distance', 'rotor_diameter']
+    statistical_test: sign_test_two_sided
+    # Factor from motor-to-motor-distance units to rotor-diameter units, applied to all scaled lengths (grid,
+    # min_zc, extrapolation_sigma, evaluation thresholds, extract_bounds). None: mean of
+    # motor2motor_distance / rotor_diameter over the drones of training_model.
+    conversion_factor: None
+    refit_centerline: true
+    centerline_search:
+      a_min: 0.2
+      a_max: 1.5
+      b_min: 0.3
+      b_max: 1.0
+      c_min: 0.5
+      c_max: 2.0
+      coarse_step: 0.05
+      fine_step: 0.005
+  U_scale:
+    # U-scales to cross-validate.
+    values: [['U0', 'U0', 'U0'], ['Uinf', 'Uinf', 'Uinf']]
+    statistical_test: sign_test_two_sided
+    refit_centerline: false
+  extrapolation_sigma:
+    # Extrapolation sigmas to cross-validate.
+    values: [0.5, 1.5, 4.5]
+    statistical_test: sign_test_two_sided
+    refit_centerline: false

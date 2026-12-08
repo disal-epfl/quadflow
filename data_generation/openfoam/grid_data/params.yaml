@@ -1,0 +1,133 @@
+Crazyflie:
+  data:
+    case_dir: /data2/naschmid2/openfoam/Crazyflie_transient_ADM
+    case_names:
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+      - Hovering_000
+    save_dir: data/velocity_fields/Crazyflie
+  gridding:
+    x_min_max: [-1.0, 0.34]
+    y_min_max: [-0.34, 0.34]
+    z_min_max: [-1.0, 0.34]
+    resolution: 0.01
+    dist_threshold: 0.0070711
+
+CrazyflieBrushless:
+  data:
+    case_dir: /data2/naschmid2/openfoam/CrazyflieBrushless_transient_ADM
+    case_names:
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+      - Hovering_000
+    save_dir: data/velocity_fields/CrazyflieBrushless
+  gridding:
+    x_min_max: [-1.125, 0.375]
+    y_min_max: [-0.375, 0.375]
+    z_min_max: [-1.125, 0.375]
+    resolution: 0.01
+    dist_threshold: 0.0070711
+
+Starling:
+  data:
+    case_dir: /data2/naschmid2/openfoam/Starling_transient_ADM
+    case_names:
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+      - Hovering_000
+    save_dir: data/velocity_fields/Starling
+  gridding:
+    x_min_max: [-2.4, 0.8]
+    y_min_max: [-0.8, 0.8]
+    z_min_max: [-2.4, 0.8]
+    resolution: 0.02
+    dist_threshold: 0.014142
+
+Helipal:
+  data:
+    case_dir: /data2/naschmid2/openfoam/Helipal_transient_ADM
+    case_names:
+      - Crosswind_025
+      - Crosswind_050
+      - Crosswind_075
+      - Crosswind_100
+      - Crosswind_125
+      - Crosswind_150
+      - Crosswind_175
+      - Crosswind_200
+      - Crosswind_225
+      - Crosswind_250
+      - Crosswind_275
+      - Crosswind_300
+      - Hovering_000
+    save_dir: data/velocity_fields/Helipal
+  gridding:
+    x_min_max: [-4.65, 1.55]
+    y_min_max: [-1.55, 1.55]
+    z_min_max: [-4.65, 1.55]
+    resolution: 0.04
+    dist_threshold: 0.03 # 0.028284
+
+Crazyflie_const_thrust:
+  data:
+    case_dir: /data2/naschmid2/openfoam/Crazyflie_transient_ADM
+    case_names:
+      - Crosswind_const_thrust_050
+      - Crosswind_const_thrust_100
+      - Crosswind_const_thrust_150
+      - Crosswind_const_thrust_200
+      - Crosswind_const_thrust_250
+    save_dir: data/velocity_fields/Crazyflie_const_thrust
+  gridding:
+    x_min_max: [-1.0, 0.34]
+    y_min_max: [-0.34, 0.34]
+    z_min_max: [-1.0, 0.34]
+    resolution: 0.01
+    dist_threshold: 0.0070711
+
+Crazyflie_no_tilt:
+  data:
+    case_dir: /data2/naschmid2/openfoam/Crazyflie_transient_ADM
+    case_names:
+      - Crosswind_no_tilt_050
+      - Crosswind_no_tilt_100
+      - Crosswind_no_tilt_150
+      - Crosswind_no_tilt_200
+      - Crosswind_no_tilt_250
+    save_dir: data/velocity_fields/Crazyflie_no_tilt
+  gridding:
+    x_min_max: [-1.0, 0.34]
+    y_min_max: [-0.34, 0.34]
+    z_min_max: [-1.0, 0.34]
+    resolution: 0.01
+    dist_threshold: 0.0070711

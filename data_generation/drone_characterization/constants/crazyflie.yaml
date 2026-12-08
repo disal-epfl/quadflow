@@ -1,0 +1,87 @@
+# Measurements of the Crazyflie (CF) for the drone characterization (data_generation/drone_characterization).
+# Paths are relative to the repository root. Load with utilities/load_constants.py: load_constants("Crazyflie").
+
+# Thrust over PWM, test bench (FitThrust)
+thrust:
+  dir: data/drone_characterization/Crazyflie/Thrust_vs_PWM
+  files:
+    - measurements_1.json
+    - measurements_2.json
+    - measurements_3.json
+    - measurements_4.json
+
+# Rotor speed over PWM, test bench (FitOmega)
+omega:
+  dir: data/drone_characterization/Crazyflie/Omega_vs_PWM
+  files:
+    - StepsTestV2_2025-04-07_103723pwm05000.csv
+    - StepsTestV2_2025-04-07_103629pwm10000.csv
+    - StepsTestV2_2025-04-07_103537pwm15000.csv
+    - StepsTestV2_2025-04-07_103433pwm20000.csv
+    - StepsTestV2_2025-04-07_103352pwm25000.csv
+    - StepsTestV2_2025-04-07_103305pwm30000.csv
+    - StepsTestV2_2025-04-07_103220pwm35000.csv
+    - StepsTestV2_2025-04-07_103109pwm40000.csv
+    - StepsTestV2_2025-04-07_105019pwm45000.csv
+    - StepsTestV2_2025-04-07_105107pwm50000.csv
+    - StepsTestV2_2025-04-07_105424pwm55000.csv
+    - StepsTestV2_2025-04-07_105629pwm60000.csv
+    - StepsTestV2_2025-04-07_110101pwm65000.csv
+
+# Pitch angle over wind speed, wind tunnel (FitTilt)
+tilt:
+  dir: data/drone_characterization/Crazyflie/Tilt_vs_Wind
+  files:
+    - wind000_1_acc.csv
+    - wind000_2_acc.csv
+    - wind100_1_acc.csv
+    - wind100_2_acc.csv
+    - wind150_1_acc.csv
+    - wind150_2_acc.csv
+    - wind200_1_acc.csv
+    - wind200_2_acc.csv
+    - wind250_1_acc.csv
+    - wind250_2_acc.csv
+    - wind300_1_acc.csv
+    - wind300_2_acc.csv
+    - wind350_1_acc.csv
+    - wind350_2_acc.csv
+    - wind400_1_acc.csv
+    - wind400_2_acc.csv
+    - wind450_1_acc.csv
+    - wind450_2_acc.csv
+    - wind500_1_acc.csv
+    - wind500_2_acc.csv
+    - wind550_1_acc.csv
+    - wind550_2_acc.csv
+    - wind600_1_acc.csv
+    - wind600_2_acc.csv
+
+# Motor PWM over wind speed, wind tunnel (FitPWM)
+pwm:
+  dir: data/drone_characterization/Crazyflie/PWM_vs_Wind
+  files:
+    - wind000_1_motors.csv
+    - wind000_2_motors.csv
+    - wind100_1_motors.csv
+    - wind100_2_motors.csv
+    - wind150_1_motors.csv
+    - wind150_2_motors.csv
+    - wind200_1_motors.csv
+    - wind200_2_motors.csv
+    - wind250_1_motors.csv
+    - wind250_2_motors.csv
+    - wind300_1_motors.csv
+    - wind300_2_motors.csv
+    - wind350_1_motors.csv
+    - wind350_2_motors.csv
+    - wind400_1_motors.csv
+    - wind400_2_motors.csv
+    - wind450_1_motors.csv
+    - wind450_2_motors.csv
+    - wind500_1_motors.csv
+    - wind500_2_motors.csv
+    - wind550_1_motors.csv
+    - wind550_2_motors.csv
+    # - wind600_1_motors.csv  # files are corrupted -> check original files on wind tunnel computer
+    # - wind600_2_motors.csv

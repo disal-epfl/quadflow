@@ -1,0 +1,55 @@
+# Sec. V-A.3: comparison with the hover model of Eckert et al. [12] above the drone
+# (scripts/ral_2026/sec5a3_eckert_comparison.py).
+base: quadflow_configs/ral_2026/common.yaml
+
+data:
+  training: [model_complete]
+  testing: []
+
+plotting:
+  # figsize: [width, height] of the output image in inches (pixels = inches * 600 dpi), or None for the default
+  # [11, 4.5] with the position subplot (plane_reduction max, max_pos), [5.5, 4.5] without (mean).
+  # Point-wise error (metric) of every horizontal plane above the drone (z > 0), reduced over the plane (plane_reduction),
+  # as a function of the height z/l (l: length scale), averaged or maximized over the crossflows
+  rmse_height:
+    sec5a3_mag_above_drone:
+      training_model: model_complete
+      drones: [CrazyflieBrushless, Starling, Helipal]
+      names: ["CF-BL", "SL", "Helipal"]
+      colors: [tab:blue, tab:orange, tab:green]
+      markers: [o, s, ^]
+      crossflows: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+      # Reduction of the point-wise errors over the valid points of every plane. Options:
+      # - max: maximum error (also plots the positions of the maximum errors)
+      # - mean: mean error
+      # - max_pos: error at the point with the maximum OpenFOAM velocity magnitude (also plots the positions of the
+      #   maximum velocity magnitudes)
+      plane_reduction: max_pos
+      # Reduction of the error of every plane over the crossflows. Options: mean, max
+      crossflow_reduction: mean
+      # Reduction of the curves over the drones, plotted as an additional black line. Options: mean, max
+      # (the curves are linearly interpolated onto a common height grid covered by all drones)
+      drone_reduction: mean
+      # Point-wise metric of Metrics evaluated at every grid point. Options: rmse, rmse_mag, mae, mae_mag
+      metric: rmse_mag
+      # Components of the point-wise metric. 0: U, 1: V, 2: W
+      components: [0, 1, 2]
+      # Horizontal evaluation domain (in units of the length scale): only points with |x| and |y| <= horizontal_range
+      horizontal_range: 2.983
+      # Region of Metrics in which the points of every plane are evaluated. Options (above the drone):
+      # all: every point, near: distance to the drone <= far_field_threshold, above: distance > far_field_threshold
+      region: all
+      # Distance to the drone (in units of the length scale) separating the near and far field above the drone
+      # (near_above_field_threshold of Metrics), only used by the regions near and above
+      far_field_threshold: 1.0
+      figsize: [11.0, 4.5]
+      save_path: data/results/ral_2026/sec5a3_mag_above_drone.png
+
+eckert_comparison:
+  # Heights above the rotors [m] of the planes of [12], and the length scale of the drone of [12] (D = 894 mm of the
+  # DJI Matrice 300) to convert them into the planes z/D of the proposed model
+  heights: [0.5, 1.0, 1.5]
+  length_scale: 0.894
+  # Figure of plotting.rmse_height whose curve (reduced over the drones) is evaluated at these planes
+  figure: sec5a3_mag_above_drone
+  save_path: data/results/ral_2026/sec5a3_eckert_comparison.txt
