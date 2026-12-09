@@ -11,13 +11,13 @@ trained on OpenFOAM simulations of four quadcopters (34.5 g to 1.68 kg) and vali
 
 ## Contents
 
-- [Repository layout](#repository-layout)
-- [Installation](#installation)
+- [Repository Layout](#repository-layout)
 - [Data](#data)
-- [Using the model from Python](#using-the-model-from-python)
-- [Reproducing the paper](#reproducing-the-paper)
-- [Airflow viewer](#airflow-viewer)
-- [Data generation](#data-generation)
+- [Installation](#installation)
+- [Python Interface](#python-interface)
+- [Reproducing the Paper](#reproducing-the-paper)
+- [Airflow Viewer](#airflow-viewer)
+- [Data Generation](#data-generation)
 - [Citation](#citation)
 
 ## Repository layout
@@ -37,6 +37,15 @@ module `quadflow_py`. The viewer ([app](app)) is a desktop application that runs
 | [data_generation](data_generation) | Drone characterization, OpenFOAM simulation and gridding of the OpenFOAM and PIV data. |
 | [app](app) | Airflow viewer: desktop app that shows the model live on cross-sections around a drone. |
 | `data/` | Data, models and results. Not in git: download them from Zenodo, see [Data](#data). |
+
+## Data
+
+The dataset is on Zenodo: [doi.org/10.5281/zenodo.24978626](https://doi.org/10.5281/zenodo.24978626) (CC BY 4.0,
+about 4 GB). It consists of one zip archive per folder of `data/` and a README that describes every file. Download
+and unpack the archives into `data/` at the repository root:
+
+`data/models/velocity_params.npz` is the proposed model of the paper (`model_complete`). The viewer opens it by
+default.
 
 ## Installation
 
@@ -95,16 +104,7 @@ cd ..
 **Rebuild after every change to the Rust code** with the same command. Python keeps using the old
 compiled module until you do.
 
-## Data
-
-The dataset is on Zenodo: [doi.org/10.5281/zenodo.24978626](https://doi.org/10.5281/zenodo.24978626) (CC BY 4.0,
-about 4 GB). It consists of one zip archive per folder of `data/` and a README that describes every file. Download
-and unpack the archives into `data/` at the repository root:
-
-`data/models/velocity_params.npz` is the proposed model of the paper (`model_complete`). The viewer opens it by
-default.
-
-## Using the model from Python
+## Python Interface
 
 Two short scripts in [scripts/examples](scripts/examples) show how to train the model and predict with it.
 Run them from the repository root:
@@ -134,7 +134,7 @@ How to adapt the examples:
 - The model hyper-parameters (grid, polynomial order, scaling) are those of the paper, in the `model` section of
   [common.yaml](quadflow_configs/ral_2026/common.yaml).
 
-## Reproducing the paper
+## Reproducing the Paper
 
 Every figure, table and result of the paper has one script in [scripts/ral_2026](scripts/ral_2026). Each script has
 its own configuration in [quadflow_configs/ral_2026](quadflow_configs/ral_2026) and writes an output of the same
@@ -196,7 +196,7 @@ The shared code is in [scripts/utilities](scripts/utilities):
 - [centerline_fitting.py](scripts/utilities/centerline_fitting.py) fits the centerline;
 - [metrics.py](scripts/utilities/metrics.py) computes the RMSE, MAG and COS metrics.
 
-## Airflow viewer
+## Airflow Viewer
 
 [app](app) is a desktop app that shows the model live on up to three cross-sections around a quadcopter. Mass,
 motor-to-motor distance and freestream speed are set with sliders. It compiles the Rust model directly, so it doesn't
@@ -212,7 +212,7 @@ On Linux, building eframe may need the X11/Wayland development packages listed i
 [egui README](https://github.com/emilk/egui#demo). The controls, the drone pitch and the tests are described in
 [app/README.md](app/README.md).
 
-## Data generation
+## Data Generation
 
 You don't need these steps to reproduce the paper from the data in `data/velocity_fields`. They document how those
 data were created.
@@ -235,7 +235,7 @@ data were created.
   - the raw PIV directory is set in [params.yaml](data_generation/piv/grid_data/params.yaml).
 
 The raw simulation results and the raw PIV measurements are not part of the data. The `case_dir` paths in the
-`params.yaml` files point to their location on the authors' machine; change them to your copy.
+`params.yaml` files point to their location on the authors' machine.
 
 ## Citation
 
