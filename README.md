@@ -1,11 +1,12 @@
 # QuadFlow
 
-This repository presents a lightweight model of the mean airflow around quadcopters in forward flight. Given a drone's mass,
-motor-to-motor distance and flight speed, QuadFlow predicts the time-averaged velocity field around it.
-
-For detailed information, read the article on [Infoscience](https://infoscience.epfl.ch/entities/publication/1300a5ee-d768-47bf-b6e1-21a6c4c4d844) (publicly available):
-> *From Hover to Forward Flight: A Lightweight Model of the Mean Airflow Around a Quadcopter in Motion*,
+QuadFlow predicts the time-averaged velocity field around quadcopters in forward flight given their mass, size, and speed.
+> *From Hover to Forward Flight: A Lightweight Model of the Mean Airflow Around a Quadcopter in Motion*,\
 > IEEE Robotics and Automation Letters (RA-L), 2026.
+
+For detailed information, read the article on [Infoscience](https://infoscience.epfl.ch/entities/publication/1300a5ee-d768-47bf-b6e1-21a6c4c4d844) (publicly available).
+
+For exploring the model, visit the interactive [Airflow Viewer](https://disal2.epfl.ch/quadflow/).
 
 For a short introduction, watch the following video:
 [![Watch the video](https://img.youtube.com/vi/j28x8qU-Qig/maxresdefault.jpg)](https://www.youtube.com/watch?v=j28x8qU-Qig)
